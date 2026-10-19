@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tabs -->
+    <string name="tab_notes">Notizen</string>
+    <string name="tab_ideas">Ideen</string>
+    <string name="tab_tasks">Aufgaben</string>
+    <string name="tab_settings">Einstellungen</string>
+
+    <!-- Common actions -->
+    <string name="action_add_thought">Gedanken hinzufügen</string>
+    <string name="action_allow">Erlauben</string>
+    <string name="action_back">Zurück</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_clear">Leeren</string>
+    <string name="action_clear_completed">Erledigte löschen</string>
+    <string name="action_clear_time">Uhrzeit entfernen</string>
+    <string name="action_complete">Als erledigt markieren</string>
+    <string name="action_convert">Umwandeln</string>
+    <string name="action_convert_to_note">In Notiz umwandeln</string>
+    <string name="action_delete">Löschen</string>
+    <string name="action_delete_forever">Endgültig löschen</string>
+    <string name="action_discard">Verwerfen</string>
+    <string name="action_duplicate">Duplizieren</string>
+    <string name="action_edit">Bearbeiten</string>
+    <string name="action_empty_trash">Papierkorb leeren</string>
+    <string name="action_hide_completed">Erledigte ausblenden</string>
+    <string name="action_import">Importieren</string>
+    <string name="action_keep_editing">Weiter bearbeiten</string>
+    <string name="action_more">Weitere Optionen</string>
+    <string name="action_new_idea">Neue Idee</string>
+    <string name="action_new_note">Neue Notiz</string>
+    <string name="action_new_task">Neue Aufgabe</string>
+    <string name="action_not_now">Nicht jetzt</string>
+    <string name="action_ok">OK</string>
+    <string name="action_open">Öffnen</string>
+    <string name="action_pin">Anheften</string>
+    <string name="action_preview">Vorschau</string>
+    <string name="action_reopen">Als offen markieren</string>
+    <string name="action_restore">Wiederherstellen</string>
+    <string name="action_save">Speichern</string>
+    <string name="action_search">Suchen</string>
+    <string name="action_share">Teilen</string>
+    <string name="action_show_completed">Erledigte anzeigen</string>
+    <string name="action_toggle">Ein- oder ausblenden</string>
+    <string name="action_undo">Rückgängig</string>
+    <string name="action_unpin">Lösen</string>
+
+    <string name="untitled">Ohne Titel</string>
+    <string name="edited">bearbeitet</string>
+    <string name="just_now">Gerade eben</string>
+    <string name="off">Aus</string>
+    <string name="hours_short">%d Std.</string>
+    <string name="created_at">Erstellt %1$s</string>
+    <string name="deleted_at">Gelöscht %1$s</string>
+    <string name="restored">Wiederhergestellt</string>
+    <string name="section_pinned">Angeheftet</string>
+    <string name="section_completed">Erledigt</string>
+    <string name="discard_title">Änderungen verwerfen?</string>
+    <string name="discard_message">Deine Änderungen wurden noch nicht gespeichert.</string>
+
+    <!-- Fields -->
+    <string name="field_title">Titel</string>
+    <string name="field_description">Beschreibung</string>
+    <string name="field_details">Details</string>
+    <string name="field_due">Fällig</string>
+    <string name="field_time">Uhrzeit</string>
+    <string name="field_time_none">Keine Uhrzeit</string>
+    <string name="field_repeat">Wiederholen</string>
+    <string name="field_reminder">Erinnerung</string>
+
+    <!-- Notes -->
+    <string name="notes_empty_title">Noch keine Notizen</string>
+    <string name="notes_empty_hint">Tippe auf „Neue Notiz“, um etwas aufzuschreiben. Checklisten gehen auch: Zeile mit „- [ ]“ beginnen.</string>
+    <string name="section_other_notes">Notizen</string>
+    <string name="note_trashed">Notiz in den Papierkorb verschoben</string>
+    <string name="note_empty_discarded">Leere Notiz verworfen</string>
+    <string name="note_meta">Erstellt %1$s · bearbeitet %2$s</string>
+    <string name="hint_title">Titel</string>
+    <string name="hint_note">Losschreiben…</string>
+    <string name="sort_updated">Nach Bearbeitung sortieren</string>
+    <string name="sort_created">Nach Erstellung sortieren</string>
+    <string name="sort_title">Nach Titel sortieren</string>
+    <string name="format_checklist">Checkliste</string>
+    <string name="format_list">Aufzählung</string>
+    <string name="format_numbered">Nummerierte Liste</string>
+    <string name="format_heading">Überschrift</string>
+    <string name="format_bold">Fett</string>
+    <string name="format_italic">Kursiv</string>
+
+    <!-- Ideas -->
+    <string name="ideas_empty_title">Noch keine Ideen</string>
+    <string name="ideas_empty_hint">Halte eine Idee fest und sammle mit der Zeit Gedanken dazu.</string>
+    <string name="section_other_ideas">Ideen</string>
+    <string name="idea_new">Neue Idee</string>
+    <string name="idea_edit">Idee bearbeiten</string>
+    <string name="idea_trashed">Idee in den Papierkorb verschoben</string>
+    <string name="thoughts_empty">Noch keine Gedanken. Schreib unten den ersten auf.</string>
+    <string name="hint_thought">Gedanken hinzufügen…</string>
+    <string name="thought_edit">Gedanken bearbeiten</string>
+    <string name="thought_deleted">Gedanke gelöscht</string>
+    <string name="convert_title">In Notiz umwandeln?</string>
+    <string name="convert_message">Idee und Gedanken werden zu einer Notiz. Die Idee wandert in den Papierkorb.</string>
+    <plurals name="thought_count">
+        <item quantity="one">%d Gedanke</item>
+        <item quantity="other">%d Gedanken</item>
+    </plurals>
+
+    <!-- Tasks -->
+    <string name="tasks_empty_title">Keine Aufgaben</string>
+    <string name="tasks_empty_hint">Leg eine Aufgabe mit Fälligkeit an, Brainwave erinnert dich rechtzeitig.</string>
+    <string name="tasks_all_done">Alles erledigt. Stark!</string>
+    <string name="task_new">Neue Aufgabe</string>
+    <string name="task_edit">Aufgabe bearbeiten</string>
+    <string name="task_delete">Aufgabe löschen</string>
+    <string name="task_done">Aufgabe erledigt</string>
+    <string name="task_done_next">Erledigt · nächste %1$s</string>
+    <string name="task_trashed">Aufgabe in den Papierkorb verschoben</string>
+    <string name="tasks_cleared">Erledigte Aufgaben in den Papierkorb verschoben</string>
+    <string name="clear_completed_title">Erledigte Aufgaben löschen?</string>
+    <string name="clear_completed_message">Sie kommen in den Papierkorb und lassen sich 30 Tage lang wiederherstellen.</string>
+    <string name="group_overdue">Überfällig</string>
+    <string name="group_today">Heute</string>
+    <string name="group_tomorrow">Morgen</string>
+    <string name="group_upcoming">Demnächst</string>
+    <string name="group_someday">Ohne Datum</string>
+    <string name="due_today">Heute</string>
+    <string name="due_tomorrow">Morgen</string>
+    <string name="due_yesterday">Gestern</string>
+    <string name="due_next_week">Nächste Woche</string>
+    <string name="due_pick">Datum wählen</string>
+    <string name="due_none">Kein Datum</string>
+    <string name="due_overdue">Überfällig</string>
+    <plurals name="due_overdue_days">
+        <item quantity="one">%d Tag überfällig</item>
+        <item quantity="other">%d Tage überfällig</item>
+    </plurals>
+    <string name="repeat_none">Nie</string>
+    <string name="repeat_daily">Täglich</string>
+    <string name="repeat_weekly">Wöchentlich</string>
+    <string name="repeat_monthly">Monatlich</string>
+    <string name="reminder_enabled">Erinnern</string>
+    <string name="reminder_on">Erinnerung an</string>
+    <string name="reminder_at">Um</string>
+    <string name="reminder_default_hint">Fälligkeitszeit oder Standard aus den Einstellungen</string>
+    <string name="reminder_day_before">Auch am Vortag</string>
+
+    <!-- Notifications -->
+    <string name="channel_tasks">Aufgaben-Erinnerungen</string>
+    <string name="channel_tasks_description">Erinnerungen an fällige Aufgaben</string>
+    <string name="notif_due_today">Heute fällig: %1$s</string>
+    <string name="notif_due_tomorrow">Morgen fällig: %1$s</string>
+    <string name="notif_overdue">Überfällig: %1$s</string>
+    <string name="notif_body_default">Tippen, um die Aufgabe zu öffnen.</string>
+    <string name="notif_action_done">Erledigt</string>
+    <string name="notif_action_later">In 1 Std.</string>
+    <string name="permission_title">Erinnerungen erlauben?</string>
+    <string name="permission_message">Brainwave braucht die Erlaubnis für Benachrichtigungen, um dich an fällige Aufgaben zu erinnern.</string>
+    <string name="permission_banner">Benachrichtigungen sind aus, Erinnerungen werden nicht angezeigt.</string>
+
+    <!-- Search -->
+    <string name="search_hint">Notizen, Ideen, Aufgaben durchsuchen</string>
+    <string name="search_start">Alles durchsuchen</string>
+    <string name="search_start_hint">Titel, Texte, Gedanken und Aufgaben-Details.</string>
+    <string name="search_none">Nichts gefunden für „%1$s“</string>
+
+    <!-- Trash -->
+    <string name="trash">Papierkorb</string>
+    <string name="trash_empty_title">Papierkorb ist leer</string>
+    <string name="trash_hint">Gelöschtes bleibt hier 30 Tage lang.</string>
+    <string name="empty_trash_title">Papierkorb leeren?</string>
+    <string name="empty_trash_message">Alles im Papierkorb wird endgültig gelöscht.</string>
+    <string name="delete_forever_title">Endgültig löschen?</string>
+    <string name="delete_forever_message">Das lässt sich nicht rückgängig machen.</string>
+
+    <!-- Settings -->
+    <string name="settings_appearance">Darstellung</string>
+    <string name="settings_theme">Design</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="settings_language">Sprache</string>
+    <string name="language_system">System</string>
+    <string name="settings_haptics">Haptisches Feedback</string>
+    <string name="settings_reminders">Erinnerungen</string>
+    <string name="settings_notifications">Benachrichtigungen</string>
+    <string name="settings_notifications_on">Erlaubt</string>
+    <string name="settings_notifications_off">Aus: Erinnerungen werden nicht angezeigt</string>
+    <string name="settings_exact">Pünktliche Erinnerungen</string>
+    <string name="settings_exact_hint">Aus: Erinnerungen können ein paar Minuten zu spät kommen</string>
+    <string name="settings_reminder_time">Standard-Uhrzeit</string>
+    <string name="settings_reminder_time_hint">Für Aufgaben ohne eigene Uhrzeit</string>
+    <string name="settings_remind_default">Bei neuen Aufgaben erinnern</string>
+    <string name="settings_day_before_default">Standardmäßig auch am Vortag</string>
+    <string name="settings_follow_up">Nachhaken</string>
+    <string name="settings_follow_up_hint">Am Fälligkeitstag alle paar Stunden erneut erinnern, bis 23 Uhr</string>
+    <string name="settings_data">Daten</string>
+    <string name="backup_export">Backup exportieren</string>
+    <string name="backup_export_hint">Alles als JSON-Datei</string>
+    <string name="backup_exported">Backup gespeichert</string>
+    <string name="backup_failed">Backup konnte nicht gespeichert werden</string>
+    <string name="backup_import">Backup importieren</string>
+    <string name="backup_import_hint">Brainwave-Backup oder JustNotes-Export</string>
+    <string name="import_clipboard">JustNotes-Daten einfügen</string>
+    <string name="import_clipboard_hint">Aus der Zwischenablage</string>
+    <string name="import_unreadable">Das ist kein Brainwave- oder JustNotes-Backup</string>
+    <string name="import_title">Backup importieren</string>
+    <string name="import_title_justnotes">Aus JustNotes importieren</string>
+    <string name="import_summary">%1$d Notizen, %2$d Ideen mit %3$d Gedanken und %4$d Aufgaben.</string>
+    <string name="import_mode">Wie</string>
+    <string name="import_merge">Zusammenführen</string>
+    <string name="import_merge_hint">Behält deine Daten, die neuere Version gewinnt</string>
+    <string name="import_replace">Ersetzen</string>
+    <string name="import_replace_hint">Löscht vorher alles</string>
+    <string name="import_replace_warning">Alle aktuellen Notizen, Ideen und Aufgaben werden gelöscht.</string>
+    <string name="import_done">Import abgeschlossen</string>
+    <string name="settings_footer">Brainwave %1$s · Deine Notizen bleiben auf diesem Gerät.</string>
+
+    <!-- Share, widget, shortcuts -->
+    <string name="share_title">In Brainwave speichern</string>
+    <string name="share_as_note">Als Notiz</string>
+    <string name="share_as_idea">Als Idee</string>
+    <string name="share_as_task">Als Aufgabe</string>
+    <string name="share_saved">In Brainwave gespeichert</string>
+    <string name="widget_title">Heute</string>
+    <string name="widget_empty">Nichts fällig. Genieß es!</string>
+    <string name="widget_description">Heutige und überfällige Aufgaben</string>
+    <string name="shortcut_new_note">Neue Notiz</string>
+    <string name="shortcut_new_idea">Neue Idee</string>
+    <string name="shortcut_new_task">Neue Aufgabe</string>
+</resources>

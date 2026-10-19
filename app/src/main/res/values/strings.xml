@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Brainwave</string>
+
+    <!-- Tabs -->
+    <string name="tab_notes">Notes</string>
+    <string name="tab_ideas">Ideas</string>
+    <string name="tab_tasks">Tasks</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Common actions -->
+    <string name="action_add_thought">Add thought</string>
+    <string name="action_allow">Allow</string>
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_clear_completed">Delete completed</string>
+    <string name="action_clear_time">Remove time</string>
+    <string name="action_complete">Mark as done</string>
+    <string name="action_convert">Convert</string>
+    <string name="action_convert_to_note">Convert to note</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_delete_forever">Delete forever</string>
+    <string name="action_discard">Discard</string>
+    <string name="action_duplicate">Duplicate</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_empty_trash">Empty trash</string>
+    <string name="action_hide_completed">Hide completed</string>
+    <string name="action_import">Import</string>
+    <string name="action_keep_editing">Keep editing</string>
+    <string name="action_more">More options</string>
+    <string name="action_new_idea">New idea</string>
+    <string name="action_new_note">New note</string>
+    <string name="action_new_task">New task</string>
+    <string name="action_not_now">Not now</string>
+    <string name="action_ok">OK</string>
+    <string name="action_open">Open</string>
+    <string name="action_pin">Pin</string>
+    <string name="action_preview">Preview</string>
+    <string name="action_reopen">Mark as not done</string>
+    <string name="action_restore">Restore</string>
+    <string name="action_save">Save</string>
+    <string name="action_search">Search</string>
+    <string name="action_share">Share</string>
+    <string name="action_show_completed">Show completed</string>
+    <string name="action_toggle">Show or hide</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_unpin">Unpin</string>
+
+    <string name="untitled">Untitled</string>
+    <string name="edited">edited</string>
+    <string name="just_now">Just now</string>
+    <string name="off">Off</string>
+    <string name="hours_short">%d h</string>
+    <string name="created_at">Created %1$s</string>
+    <string name="deleted_at">Deleted %1$s</string>
+    <string name="restored">Restored</string>
+    <string name="section_pinned">Pinned</string>
+    <string name="section_completed">Completed</string>
+    <string name="discard_title">Discard changes?</string>
+    <string name="discard_message">Your changes haven\'t been saved.</string>
+
+    <!-- Fields -->
+    <string name="field_title">Title</string>
+    <string name="field_description">Description</string>
+    <string name="field_details">Details</string>
+    <string name="field_due">Due</string>
+    <string name="field_time">Time</string>
+    <string name="field_time_none">No time</string>
+    <string name="field_repeat">Repeat</string>
+    <string name="field_reminder">Reminder</string>
+
+    <!-- Notes -->
+    <string name="notes_empty_title">No notes yet</string>
+    <string name="notes_empty_hint">Tap “New note” to write something down. Checklists work too: start a line with “- [ ]”.</string>
+    <string name="section_other_notes">Notes</string>
+    <string name="note_trashed">Note moved to trash</string>
+    <string name="note_empty_discarded">Empty note discarded</string>
+    <string name="note_meta">Created %1$s · edited %2$s</string>
+    <string name="hint_title">Title</string>
+    <string name="hint_note">Start writing…</string>
+    <string name="sort_updated">Sort by last edited</string>
+    <string name="sort_created">Sort by created</string>
+    <string name="sort_title">Sort by title</string>
+    <string name="format_checklist">Checklist</string>
+    <string name="format_list">Bulleted list</string>
+    <string name="format_numbered">Numbered list</string>
+    <string name="format_heading">Heading</string>
+    <string name="format_bold">Bold</string>
+    <string name="format_italic">Italic</string>
+
+    <!-- Ideas -->
+    <string name="ideas_empty_title">No ideas yet</string>
+    <string name="ideas_empty_hint">Capture an idea and collect thoughts on it over time.</string>
+    <string name="section_other_ideas">Ideas</string>
+    <string name="idea_new">New idea</string>
+    <string name="idea_edit">Edit idea</string>
+    <string name="idea_trashed">Idea moved to trash</string>
+    <string name="thoughts_empty">No thoughts yet. Write the first one below.</string>
+    <string name="hint_thought">Add a thought…</string>
+    <string name="thought_edit">Edit thought</string>
+    <string name="thought_deleted">Thought deleted</string>
+    <string name="convert_title">Convert to note?</string>
+    <string name="convert_message">The idea and its thoughts become one note. The idea moves to the trash.</string>
+    <plurals name="thought_count">
+        <item quantity="one">%d thought</item>
+        <item quantity="other">%d thoughts</item>
+    </plurals>
+
+    <!-- Tasks -->
+    <string name="tasks_empty_title">No tasks</string>
+    <string name="tasks_empty_hint">Add a task with a due date and Brainwave reminds you in time.</string>
+    <string name="tasks_all_done">All done. Nice!</string>
+    <string name="task_new">New task</string>
+    <string name="task_edit">Edit task</string>
+    <string name="task_delete">Delete task</string>
+    <string name="task_done">Task done</string>
+    <string name="task_done_next">Done · next one %1$s</string>
+    <string name="task_trashed">Task moved to trash</string>
+    <string name="tasks_cleared">Completed tasks moved to trash</string>
+    <string name="clear_completed_title">Delete completed tasks?</string>
+    <string name="clear_completed_message">They move to the trash and can be restored for 30 days.</string>
+    <string name="group_overdue">Overdue</string>
+    <string name="group_today">Today</string>
+    <string name="group_tomorrow">Tomorrow</string>
+    <string name="group_upcoming">Upcoming</string>
+    <string name="group_someday">No date</string>
+    <string name="due_today">Today</string>
+    <string name="due_tomorrow">Tomorrow</string>
+    <string name="due_yesterday">Yesterday</string>
+    <string name="due_next_week">Next week</string>
+    <string name="due_pick">Pick date</string>
+    <string name="due_none">No date</string>
+    <string name="due_overdue">Overdue</string>
+    <plurals name="due_overdue_days">
+        <item quantity="one">%d day overdue</item>
+        <item quantity="other">%d days overdue</item>
+    </plurals>
+    <string name="repeat_none">Never</string>
+    <string name="repeat_daily">Daily</string>
+    <string name="repeat_weekly">Weekly</string>
+    <string name="repeat_monthly">Monthly</string>
+    <string name="reminder_enabled">Remind me</string>
+    <string name="reminder_on">Reminder on</string>
+    <string name="reminder_at">At</string>
+    <string name="reminder_default_hint">Due time, or the default from settings</string>
+    <string name="reminder_day_before">Also the day before</string>
+
+    <!-- Notifications -->
+    <string name="channel_tasks">Task reminders</string>
+    <string name="channel_tasks_description">Reminders for tasks that are due</string>
+    <string name="notif_due_today">Due today: %1$s</string>
+    <string name="notif_due_tomorrow">Due tomorrow: %1$s</string>
+    <string name="notif_overdue">Overdue: %1$s</string>
+    <string name="notif_body_default">Tap to open the task.</string>
+    <string name="notif_action_done">Done</string>
+    <string name="notif_action_later">In 1 hour</string>
+    <string name="permission_title">Allow reminders?</string>
+    <string name="permission_message">Brainwave needs permission to show notifications, so it can remind you of due tasks.</string>
+    <string name="permission_banner">Notifications are off, so reminders won\'t show.</string>
+
+    <!-- Search -->
+    <string name="search_hint">Search notes, ideas, tasks</string>
+    <string name="search_start">Search everything</string>
+    <string name="search_start_hint">Titles, text, thoughts and task details.</string>
+    <string name="search_none">Nothing found for “%1$s”</string>
+
+    <!-- Trash -->
+    <string name="trash">Trash</string>
+    <string name="trash_empty_title">Trash is empty</string>
+    <string name="trash_hint">Deleted items stay here for 30 days.</string>
+    <string name="empty_trash_title">Empty trash?</string>
+    <string name="empty_trash_message">Everything in the trash is deleted for good.</string>
+    <string name="delete_forever_title">Delete forever?</string>
+    <string name="delete_forever_message">This can\'t be undone.</string>
+
+    <!-- Settings -->
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_language">Language</string>
+    <string name="language_system">System</string>
+    <string name="language_de" translatable="false">Deutsch</string>
+    <string name="language_en" translatable="false">English</string>
+    <string name="settings_haptics">Haptic feedback</string>
+    <string name="settings_reminders">Reminders</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_notifications_on">Allowed</string>
+    <string name="settings_notifications_off">Off: reminders won\'t show</string>
+    <string name="settings_exact">Exact reminders</string>
+    <string name="settings_exact_hint">Off: reminders may arrive a few minutes late</string>
+    <string name="settings_reminder_time">Default time</string>
+    <string name="settings_reminder_time_hint">For tasks without a time of their own</string>
+    <string name="settings_remind_default">Remind for new tasks</string>
+    <string name="settings_day_before_default">Also the day before by default</string>
+    <string name="settings_follow_up">Follow-up reminders</string>
+    <string name="settings_follow_up_hint">Remind again every few hours on the due day, until 11 pm</string>
+    <string name="settings_data">Data</string>
+    <string name="backup_export">Export backup</string>
+    <string name="backup_export_hint">Everything as a JSON file</string>
+    <string name="backup_exported">Backup saved</string>
+    <string name="backup_failed">Couldn\'t save the backup</string>
+    <string name="backup_import">Import backup</string>
+    <string name="backup_import_hint">Brainwave backup or JustNotes export</string>
+    <string name="import_clipboard">Paste JustNotes data</string>
+    <string name="import_clipboard_hint">From the clipboard</string>
+    <string name="import_unreadable">That isn\'t a Brainwave or JustNotes backup</string>
+    <string name="import_title">Import backup</string>
+    <string name="import_title_justnotes">Import from JustNotes</string>
+    <string name="import_summary">%1$d notes, %2$d ideas with %3$d thoughts and %4$d tasks.</string>
+    <string name="import_mode">How</string>
+    <string name="import_merge">Merge</string>
+    <string name="import_merge_hint">Keeps your data; the newer version wins</string>
+    <string name="import_replace">Replace</string>
+    <string name="import_replace_hint">Deletes everything first</string>
+    <string name="import_replace_warning">All current notes, ideas and tasks will be deleted.</string>
+    <string name="import_done">Import complete</string>
+    <string name="settings_footer">Brainwave %1$s · Your notes stay on this device.</string>
+
+    <!-- Share, widget, shortcuts -->
+    <string name="share_title">Save to Brainwave</string>
+    <string name="share_as_note">As note</string>
+    <string name="share_as_idea">As idea</string>
+    <string name="share_as_task">As task</string>
+    <string name="share_saved">Saved to Brainwave</string>
+    <string name="widget_title">Today</string>
+    <string name="widget_empty">Nothing due. Enjoy!</string>
+    <string name="widget_description">Today\'s and overdue tasks</string>
+    <string name="shortcut_new_note">New note</string>
+    <string name="shortcut_new_idea">New idea</string>
+    <string name="shortcut_new_task">New task</string>
+</resources>

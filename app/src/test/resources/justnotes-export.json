@@ -1,0 +1,25 @@
+{
+  "notes": [
+    { "id": "n1", "title": "Groceries", "content": "milk\neggs", "createdAt": "2026-01-02T10:00:00.000Z", "updatedAt": "2026-01-03T10:00:00.000Z" },
+    { "id": "n2", "title": "", "content": "untitled body", "createdAt": "2026-01-04T10:00:00.000Z", "updatedAt": "2026-01-04T10:00:00.000Z" }
+  ],
+  "ideas": [
+    {
+      "id": "i1", "title": "App", "description": "a notes app",
+      "thoughts": [
+        { "id": "th1", "text": "Kotlin", "createdAt": "2026-01-05T10:00:00.000Z", "updatedAt": "2026-01-05T10:00:00.000Z" },
+        { "id": "th2", "text": "Compose", "createdAt": "2026-01-06T10:00:00.000Z", "updatedAt": "2026-01-06T10:00:00.000Z" }
+      ],
+      "createdAt": "2026-01-05T09:00:00.000Z", "updatedAt": "2026-01-06T10:00:00.000Z"
+    }
+  ],
+  "tasks": [
+    { "id": "t1", "title": "Pay rent", "details": "", "dueDate": "2026-02-01", "recurrence": "monthly", "resolved": false,
+      "createdAt": "2026-01-01T10:00:00.000Z", "updatedAt": "2026-01-01T10:00:00.000Z", "notificationIds": ["x", "y"] },
+    { "id": "t2", "title": "Old", "details": "done", "dueDate": "2026-01-01", "recurrence": "none", "resolved": true,
+      "completedAt": "2026-01-02T10:00:00.000Z", "createdAt": "2026-01-01T10:00:00.000Z", "updatedAt": "2026-01-02T10:00:00.000Z", "notificationIds": [] },
+    { "id": "t3", "title": "Broken date", "details": "", "dueDate": "not-a-date", "recurrence": "weekly", "resolved": false,
+      "createdAt": "2026-01-01T10:00:00.000Z", "updatedAt": "2026-01-01T10:00:00.000Z", "notificationIds": [] }
+  ],
+  "settings": { "themeMode": "dark", "reminderIntervalHours": 2 }
+}

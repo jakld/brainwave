@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher foreground: the mark on the black background layer; the logo grid sits in the middle two thirds. Five pill bars of different heights: a stylised brain wave on the 1024 logo grid. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="1536" android:viewportHeight="1536">
+    <group android:translateX="256" android:translateY="256">
+        <path android:fillColor="#FFFFFF" android:pathData="M214,436A42,42 0 0,1 298,436V588A42,42 0 0,1 214,588ZM342,328A42,42 0 0,1 426,328V696A42,42 0 0,1 342,696ZM470,244A42,42 0 0,1 554,244V780A42,42 0 0,1 470,780ZM598,360A42,42 0 0,1 682,360V664A42,42 0 0,1 598,664ZM726,428A42,42 0 0,1 810,428V596A42,42 0 0,1 726,596Z"/>
+    </group>
+</vector>

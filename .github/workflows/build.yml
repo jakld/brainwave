@@ -1,4 +1,4 @@
-# Every push and pull request runs the unit tests and lint.
+# Every push to main and every pull request runs the unit tests and lint.
 # A tag like v1.2.3 builds the debug and signed release APK and publishes a GitHub release
 # (version 1.2.3). "Run workflow" in the Actions tab builds the APKs as artifacts without releasing.
 #
@@ -9,7 +9,7 @@ name: Build
 
 on:
   push:
-    branches: ["**"]
+    branches: [main]
     tags: ["v*"]
   pull_request:
   workflow_dispatch:

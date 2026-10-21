@@ -27,6 +27,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -97,7 +98,12 @@ fun App(graph: AppGraph, launch: LaunchRequests, onReady: () -> Unit, onThemeApp
         val hapticsOn by rememberUpdatedState(settings.haptics)
         val haptics = remember(feedback) { Haptics(feedback) { hapticsOn } }
         val scope = rememberCoroutineScope()
-        val snackbar = remember { Snackbar(SnackbarHostState(), scope) }
+        val a11y = LocalAccessibilityManager.current
+        val snackbar = remember(a11y) {
+            Snackbar(SnackbarHostState(), scope) { ms, hasAction ->
+                a11y?.calculateRecommendedTimeoutMillis(ms, containsIcons = false, containsText = true, containsControls = hasAction) ?: ms
+            }
+        }
         CompositionLocalProvider(
             LocalGraph provides graph,
             LocalSnackbar provides snackbar,

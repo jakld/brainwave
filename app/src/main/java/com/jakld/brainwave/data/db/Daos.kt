@@ -61,7 +61,8 @@ interface NoteDao {
 interface IdeaDao {
     @Query(
         """SELECT i.id, i.title, i.description, i.pinned, i.createdAt, i.updatedAt,
-           (SELECT COUNT(*) FROM thoughts t WHERE t.ideaId = i.id) AS thoughtCount
+           (SELECT COUNT(*) FROM thoughts t WHERE t.ideaId = i.id) AS thoughtCount,
+           (SELECT COUNT(*) FROM thoughts t WHERE t.ideaId = i.id AND t.status = 'OPEN') AS openThoughtCount
            FROM ideas i WHERE i.deletedAt IS NULL ORDER BY i.pinned DESC, i.updatedAt DESC""",
     )
     fun observeActive(): Flow<List<IdeaWithCount>>
@@ -132,6 +133,9 @@ interface IdeaDao {
 
     @Upsert
     suspend fun upsertThoughts(thoughts: List<ThoughtEntity>)
+
+    @Query("UPDATE thoughts SET status = :status, statusChangedAt = :at, updatedAt = :at WHERE id = :id")
+    suspend fun setThoughtStatus(id: String, status: com.jakld.brainwave.domain.ThoughtStatus, at: java.time.Instant)
 
     @Query("DELETE FROM thoughts WHERE id = :id")
     suspend fun deleteThought(id: String)

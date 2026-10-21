@@ -2,6 +2,7 @@ package com.jakld.brainwave.data.db
 
 import androidx.room.TypeConverter
 import com.jakld.brainwave.domain.Recurrence
+import com.jakld.brainwave.domain.ThoughtStatus
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
@@ -23,4 +24,8 @@ class Converters {
     @TypeConverter fun recurrenceToString(v: Recurrence): String = v.name
 
     @TypeConverter fun stringToRecurrence(v: String): Recurrence = Recurrence.entries.firstOrNull { it.name == v } ?: Recurrence.NONE
+
+    @TypeConverter fun thoughtStatusToString(v: ThoughtStatus): String = v.name
+
+    @TypeConverter fun stringToThoughtStatus(v: String): ThoughtStatus = ThoughtStatus.entries.firstOrNull { it.name == v } ?: ThoughtStatus.OPEN
 }

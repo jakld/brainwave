@@ -23,6 +23,15 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.material3.Text
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.text.style.TextDecoration
+import com.jakld.brainwave.domain.IdeaExport
+import com.jakld.brainwave.domain.Markdown
+import com.jakld.brainwave.domain.ThoughtStatus
+import com.jakld.brainwave.ui.components.PillTag
+import com.jakld.brainwave.ui.components.TagStyle
+import com.jakld.brainwave.ui.copyText
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -100,16 +109,19 @@ class IdeaDetailViewModel(private val graph: AppGraph, val id: String) : ViewMod
     fun trash() = graph.appScope.launch { graph.ideas.trash(id) }
     fun restore() = graph.appScope.launch { graph.ideas.restore(id) }
 
-    fun convert(then: (String) -> Unit) = viewModelScope.launch {
-        graph.ideas.convertToNote(id, graph.notes)?.let(then)
+    /** Sets the status and reports the previous one, for the undo snackbar. */
+    fun setStatus(thoughtId: String, status: ThoughtStatus, onChanged: (ThoughtStatus) -> Unit) = viewModelScope.launch {
+        graph.ideas.setThoughtStatus(thoughtId, status)?.let(onChanged)
     }
 
-    fun shareText(idea: IdeaEntity, thoughts: List<ThoughtEntity>) = buildString {
-        append(idea.title)
-        if (idea.description.isNotBlank()) append("\n\n").append(idea.description)
-        if (thoughts.isNotEmpty()) append("\n\n")
-        thoughts.forEach { append("• ").append(it.text).append('\n') }
-    }.trim()
+    fun restoreStatus(thoughtId: String, status: ThoughtStatus) = graph.appScope.launch { graph.ideas.setThoughtStatus(thoughtId, status) }
+
+    fun convert(discardedHeading: String, then: (String) -> Unit) = viewModelScope.launch {
+        graph.ideas.convertToNote(id, graph.notes, discardedHeading)?.let(then)
+    }
+
+    fun exportText(idea: IdeaEntity, thoughts: List<ThoughtEntity>, discardedHeading: String) =
+        IdeaExport.markdown(idea, thoughts, discardedHeading, withTitle = true)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -143,9 +155,20 @@ fun IdeaDetailScreen(id: String, onBack: () -> Unit, onOpenNote: (String) -> Uni
     // Keep the newest thought in view.
     LaunchedEffect(state.thoughts.size) { if (state.thoughts.isNotEmpty()) list.animateScrollToItem(state.thoughts.size + 1) }
 
-    val trashed = stringResource(R.string.idea_trashed)
-    val thoughtDeleted = stringResource(R.string.thought_deleted)
     val undo = stringResource(R.string.action_undo)
+    val trashed = stringResource(R.string.idea_trashed)
+    val discardedHeading = stringResource(R.string.export_discarded_heading)
+    val copied = stringResource(R.string.copied)
+    val statusMessages = mapOf(
+        ThoughtStatus.OPEN to stringResource(R.string.thought_reopened),
+        ThoughtStatus.DONE to stringResource(R.string.thought_done),
+        ThoughtStatus.DISCARDED to stringResource(R.string.thought_discarded),
+    )
+    val setStatus: (ThoughtEntity, ThoughtStatus) -> Unit = { t, status ->
+        haptics.tick()
+        vm.setStatus(t.id, status) { previous -> snackbar.show(statusMessages.getValue(status), undo) { vm.restoreStatus(t.id, previous) } }
+    }
+    val thoughtDeleted = stringResource(R.string.thought_deleted)
     val deleteThought: (ThoughtEntity) -> Unit = { t ->
         haptics.confirm()
         vm.deleteThought(t.id) { snackbar.show(thoughtDeleted, undo) { vm.restoreThought(it) } }
@@ -164,7 +187,12 @@ fun IdeaDetailScreen(id: String, onBack: () -> Unit, onOpenNote: (String) -> Uni
                 OverflowMenu(
                     listOf(
                         MenuItem(stringResource(R.string.action_edit), R.drawable.ic_edit) { editing = true },
-                        MenuItem(stringResource(R.string.action_share), R.drawable.ic_share) { shareText(context, idea.title, vm.shareText(idea, state.thoughts)) },
+                        MenuItem(stringResource(R.string.action_copy_text), R.drawable.ic_copy) {
+                            if (copyText(context, idea.title, vm.exportText(idea, state.thoughts, discardedHeading))) snackbar.show(copied)
+                        },
+                        MenuItem(stringResource(R.string.action_share), R.drawable.ic_share) {
+                            shareText(context, idea.title, Markdown.plain(vm.exportText(idea, state.thoughts, discardedHeading)))
+                        },
                         MenuItem(stringResource(R.string.action_convert_to_note), R.drawable.ic_notes) { confirmConvert = true },
                         MenuItem(stringResource(R.string.action_delete), R.drawable.ic_delete, destructive = true) {
                             haptics.confirm()
@@ -200,8 +228,10 @@ fun IdeaDetailScreen(id: String, onBack: () -> Unit, onOpenNote: (String) -> Uni
                 }
             }
             item(key = "label") {
+                val open = state.thoughts.count { it.status == ThoughtStatus.OPEN }
                 SectionLabel(
-                    pluralStringResource(R.plurals.thought_count, state.thoughts.size, state.thoughts.size),
+                    pluralStringResource(R.plurals.thought_count, state.thoughts.size, state.thoughts.size) +
+                        if (open < state.thoughts.size) " · " + pluralStringResource(R.plurals.thought_open_count, open, open) else "",
                     Modifier.widthCap().padding(top = Spacing.lg, bottom = Spacing.xs),
                 )
             }
@@ -211,7 +241,13 @@ fun IdeaDetailScreen(id: String, onBack: () -> Unit, onOpenNote: (String) -> Uni
                 }
             }
             items(state.thoughts, key = { it.id }) { t ->
-                ThoughtRow(t, onEdit = { editThought = t }, onDelete = { deleteThought(t) }, modifier = Modifier.animateItem())
+                ThoughtRow(
+                    t,
+                    onEdit = { editThought = t },
+                    onDelete = { deleteThought(t) },
+                    onStatus = { status -> setStatus(t, status) },
+                    modifier = Modifier.animateItem(),
+                )
             }
         }
     }
@@ -235,7 +271,7 @@ fun IdeaDetailScreen(id: String, onBack: () -> Unit, onOpenNote: (String) -> Uni
             confirmLabel = stringResource(R.string.action_convert),
             destructive = false,
             onConfirm = {
-                vm.convert { noteId ->
+                vm.convert(discardedHeading) { noteId ->
                     gone = true
                     onOpenNote(noteId)
                 }
@@ -245,12 +281,23 @@ fun IdeaDetailScreen(id: String, onBack: () -> Unit, onOpenNote: (String) -> Uni
     }
 }
 
+/** A thought in the timeline. Done ones are struck through, discarded ones faded; both keep their place. */
 @Composable
-private fun ThoughtRow(t: ThoughtEntity, onEdit: () -> Unit, onDelete: () -> Unit, modifier: Modifier) {
+private fun ThoughtRow(t: ThoughtEntity, onEdit: () -> Unit, onDelete: () -> Unit, onStatus: (ThoughtStatus) -> Unit, modifier: Modifier) {
     val c = LocalPalette.current
     val haptics = LocalHaptics.current
     var menu by remember { mutableStateOf(false) }
-    SwipeRow(modifier.widthCap(), end = SwipeAction(R.drawable.ic_delete, stringResource(R.string.action_delete), destructive = true, onSwipe = onDelete)) {
+    val done = t.status == ThoughtStatus.DONE
+    val discarded = t.status == ThoughtStatus.DISCARDED
+    SwipeRow(
+        modifier.widthCap(),
+        start = if (t.status == ThoughtStatus.OPEN) {
+            SwipeAction(R.drawable.ic_check, stringResource(R.string.thought_mark_done)) { onStatus(ThoughtStatus.DONE) }
+        } else {
+            SwipeAction(R.drawable.ic_undo, stringResource(R.string.thought_reopen)) { onStatus(ThoughtStatus.OPEN) }
+        },
+        end = SwipeAction(R.drawable.ic_delete, stringResource(R.string.action_delete), destructive = true, onSwipe = onDelete),
+    ) {
         Box {
             BwCard(
                 Modifier.fillMaxWidth().pressable(onClickLabel = stringResource(R.string.action_edit), onLongClick = {
@@ -259,19 +306,42 @@ private fun ThoughtRow(t: ThoughtEntity, onEdit: () -> Unit, onDelete: () -> Uni
                 }, onClick = onEdit),
                 padding = PaddingValues(horizontal = Spacing.lg, vertical = Spacing.md),
             ) {
-                T(t.text, size = TypeScale.body, lineHeight = 23.sp)
-                val edited = t.updatedAt.isAfter(t.createdAt.plusSeconds(60))
-                T(
-                    Format.relative(LocalContext.current, t.createdAt) + if (edited) " · " + stringResource(R.string.edited) else "",
-                    Modifier.padding(top = Spacing.xs),
-                    size = TypeScale.caption,
-                    color = c.textFaint,
+                Text(
+                    t.text,
+                    modifier = Modifier.alpha(if (discarded) 0.6f else 1f),
+                    style = TextStyle(
+                        fontSize = TypeScale.body,
+                        lineHeight = 23.sp,
+                        color = when {
+                            discarded -> c.textFaint
+                            done -> c.textMuted
+                            else -> c.text
+                        },
+                        textDecoration = if (done) TextDecoration.LineThrough else null,
+                    ),
                 )
+                // A status change also bumps updatedAt; only real text edits count as "edited".
+                val edited = t.updatedAt.isAfter(t.createdAt.plusSeconds(60)) && t.updatedAt != t.statusChangedAt
+                Row(Modifier.padding(top = Spacing.xs), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    T(
+                        Format.relative(LocalContext.current, t.createdAt) + if (edited) " · " + stringResource(R.string.edited) else "",
+                        size = TypeScale.caption,
+                        color = c.textFaint,
+                    )
+                    when (t.status) {
+                        ThoughtStatus.DONE -> PillTag(stringResource(R.string.status_done), style = TagStyle.Tonal, icon = R.drawable.ic_check)
+                        ThoughtStatus.DISCARDED -> PillTag(stringResource(R.string.status_discarded), style = TagStyle.Outline, icon = R.drawable.ic_block)
+                        ThoughtStatus.OPEN -> Unit
+                    }
+                }
             }
             BwDropdown(
                 expanded = menu,
                 onDismiss = { menu = false },
-                items = listOf(
+                items = listOfNotNull(
+                    if (t.status != ThoughtStatus.DONE) MenuItem(stringResource(R.string.thought_mark_done), R.drawable.ic_check) { onStatus(ThoughtStatus.DONE) } else null,
+                    if (t.status != ThoughtStatus.DISCARDED) MenuItem(stringResource(R.string.thought_discard), R.drawable.ic_block) { onStatus(ThoughtStatus.DISCARDED) } else null,
+                    if (t.status != ThoughtStatus.OPEN) MenuItem(stringResource(R.string.thought_reopen), R.drawable.ic_undo) { onStatus(ThoughtStatus.OPEN) } else null,
                     MenuItem(stringResource(R.string.action_edit), R.drawable.ic_edit, onClick = onEdit),
                     MenuItem(stringResource(R.string.action_delete), R.drawable.ic_delete, destructive = true, onClick = onDelete),
                 ),

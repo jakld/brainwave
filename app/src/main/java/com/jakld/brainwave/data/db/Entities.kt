@@ -1,10 +1,12 @@
 package com.jakld.brainwave.data.db
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 import com.jakld.brainwave.domain.Recurrence
+import com.jakld.brainwave.domain.ThoughtStatus
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
@@ -44,6 +46,8 @@ data class ThoughtEntity(
     val text: String,
     val createdAt: Instant,
     val updatedAt: Instant,
+    @ColumnInfo(defaultValue = "OPEN") val status: ThoughtStatus = ThoughtStatus.OPEN,
+    val statusChangedAt: Instant? = null,
 )
 
 @Entity(tableName = "tasks", indices = [Index("deletedAt"), Index("resolved")])
@@ -78,4 +82,5 @@ data class IdeaWithCount(
     val createdAt: Instant,
     val updatedAt: Instant,
     val thoughtCount: Int,
+    val openThoughtCount: Int,
 )

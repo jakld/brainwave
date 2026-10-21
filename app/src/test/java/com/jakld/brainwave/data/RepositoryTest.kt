@@ -19,6 +19,7 @@ import com.jakld.brainwave.data.settings.SettingsRepository
 import com.jakld.brainwave.data.settings.ThemeMode
 import com.jakld.brainwave.domain.Clock
 import com.jakld.brainwave.domain.Recurrence
+import com.jakld.brainwave.domain.ThoughtStatus
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.After
@@ -113,9 +114,29 @@ class RepositoryTest {
         val i = ideas.save(null, "App", "desc")
         ideas.addThought(i.id, "one")
         ideas.addThought(i.id, "two")
-        val noteId = ideas.convertToNote(i.id, notes)!!
-        assertEquals("desc\n\n- one\n- two", notes.get(noteId)!!.content)
+        val three = ideas.addThought(i.id, "three")!!
+        ideas.setThoughtStatus(three.id, ThoughtStatus.DISCARDED)
+        val two = db.ideas().thoughts(i.id).first { it.text == "two" }
+        ideas.setThoughtStatus(two.id, ThoughtStatus.DONE)
+        val noteId = ideas.convertToNote(i.id, notes, "Verworfen")!!
+        assertEquals("desc\n\n- [ ] one\n- [x] two\n\n## Verworfen\n- three", notes.get(noteId)!!.content)
         assertNotNull(ideas.get(i.id)!!.deletedAt)
+    }
+
+    @Test
+    fun thoughtStatusWithUndoAndCopy() = runTest {
+        val i = ideas.save(null, "App", "")
+        val t = ideas.addThought(i.id, "one")!!
+        ideas.addThought(i.id, "two")
+        assertEquals(ThoughtStatus.OPEN, ideas.setThoughtStatus(t.id, ThoughtStatus.DONE))
+        assertEquals(1, ideas.active.first().single().openThoughtCount)
+        // Undo puts the previous status back.
+        ideas.setThoughtStatus(t.id, ThoughtStatus.OPEN)
+        assertEquals(2, ideas.active.first().single().openThoughtCount)
+
+        assertEquals("# App\n\n- [ ] one\n- [ ] two", ideas.exportText(i.id, "Discarded"))
+        // Copying leaves the idea where it is.
+        assertNull(ideas.get(i.id)!!.deletedAt)
     }
 
     @Test
@@ -178,7 +199,8 @@ class RepositoryTest {
     @Test
     fun backupRoundTripAndMergeKeepsNewer() = runTest {
         val n = notes.create("A", "old")
-        ideas.addThought(ideas.save(null, "I", "").id, "t")
+        val kept = ideas.addThought(ideas.save(null, "I", "").id, "t")!!
+        ideas.setThoughtStatus(kept.id, ThoughtStatus.DISCARDED)
         tasks.save(null, draft("T"))
         val json = backup.export()
 
@@ -189,7 +211,7 @@ class RepositoryTest {
 
         backup.apply(backup.parse(json), ImportMode.REPLACE)
         assertEquals("old", notes.get(n.id)!!.content)
-        assertEquals(1, db.ideas().allThoughts().size)
+        assertEquals(listOf(ThoughtStatus.DISCARDED), db.ideas().allThoughts().map { it.status })
         assertEquals(1, tasks.active.first().size)
     }
 

@@ -1,7 +1,10 @@
 package com.jakld.brainwave.ui
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -39,4 +42,14 @@ fun shareText(context: Context, title: String, text: String) {
     val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
     if (title.isNotBlank()) send.putExtra(Intent.EXTRA_SUBJECT, title)
     context.startActivity(Intent.createChooser(send, title.ifBlank { null }))
+}
+
+/**
+ * Puts [text] on the clipboard. Returns true when the app should confirm it itself:
+ * from Android 13 the system shows its own confirmation.
+ */
+fun copyText(context: Context, label: String, text: String): Boolean {
+    val cm = context.getSystemService(ClipboardManager::class.java) ?: return false
+    cm.setPrimaryClip(ClipData.newPlainText(label, text))
+    return Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
 }

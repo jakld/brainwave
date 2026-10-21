@@ -98,8 +98,23 @@
     <string name="hint_thought">Gedanken hinzufügen…</string>
     <string name="thought_edit">Gedanken bearbeiten</string>
     <string name="thought_deleted">Gedanke gelöscht</string>
+    <string name="thought_mark_done">Als erledigt markieren</string>
+    <string name="thought_discard">Verwerfen</string>
+    <string name="thought_reopen">Wieder öffnen</string>
+    <string name="thought_done">Gedanke erledigt</string>
+    <string name="thought_discarded">Gedanke verworfen</string>
+    <string name="thought_reopened">Gedanke wieder offen</string>
+    <string name="status_done">Erledigt</string>
+    <string name="status_discarded">Verworfen</string>
+    <string name="export_discarded_heading">Verworfen</string>
+    <string name="action_copy_text">Als Text kopieren</string>
+    <string name="copied">In die Zwischenablage kopiert</string>
+    <plurals name="thought_open_count">
+        <item quantity="one">%d offen</item>
+        <item quantity="other">%d offen</item>
+    </plurals>
     <string name="convert_title">In Notiz umwandeln?</string>
-    <string name="convert_message">Idee und Gedanken werden zu einer Notiz. Die Idee wandert in den Papierkorb.</string>
+    <string name="convert_message">Idee und Gedanken werden zu einer Notiz: Erledigte Gedanken sind abgehakt, verworfene stehen unter \u201eVerworfen\u201c. Die Idee wandert in den Papierkorb.</string>
     <plurals name="thought_count">
         <item quantity="one">%d Gedanke</item>
         <item quantity="other">%d Gedanken</item>

@@ -10,6 +10,7 @@ import com.jakld.brainwave.data.settings.SettingsRepository
 import com.jakld.brainwave.data.settings.ThemeMode
 import com.jakld.brainwave.domain.Clock
 import com.jakld.brainwave.domain.Recurrence
+import com.jakld.brainwave.domain.ThoughtStatus
 import com.jakld.brainwave.domain.newId
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -70,6 +71,9 @@ data class ThoughtDto(
     val text: String = "",
     val createdAt: String = "",
     val updatedAt: String = "",
+    /** "open" | "done" | "discarded"; missing in JustNotes and Brainwave 1.0 backups. */
+    val status: String = "open",
+    val statusChangedAt: String? = null,
 )
 
 @Serializable
@@ -144,7 +148,9 @@ class BackupService(
             exportedAt = clock.now().toString(),
             notes = db.notes().all().map { NoteDto(it.id, it.title, it.content, it.pinned, it.createdAt.str, it.updatedAt.str, it.deletedAt?.str) },
             ideas = db.ideas().all().map { IdeaDto(it.id, it.title, it.description, it.pinned, it.createdAt.str, it.updatedAt.str, it.deletedAt?.str) },
-            thoughts = db.ideas().allThoughts().map { ThoughtDto(it.id, it.ideaId, it.text, it.createdAt.str, it.updatedAt.str) },
+            thoughts = db.ideas().allThoughts().map {
+                ThoughtDto(it.id, it.ideaId, it.text, it.createdAt.str, it.updatedAt.str, it.status.name.lowercase(), it.statusChangedAt?.str)
+            },
             tasks = db.tasks().all().map {
                 TaskDto(
                     id = it.id, title = it.title, details = it.details,
@@ -195,7 +201,7 @@ class BackupService(
                 NoteEntity(it.id, it.title, it.content, it.pinned, instant(it.createdAt, now), instant(it.updatedAt, now), it.deletedAt?.let { d -> instant(d, now) })
             },
             ideas = ideas,
-            thoughts = f.thoughts.filter { it.id.isNotBlank() && it.ideaId in ideaIds }.map { thought(it, it.ideaId, now) },
+            thoughts = f.thoughts.filter { it.id.isNotBlank() && it.ideaId in ideaIds }.map { thought(it, it.ideaId, now, withStatus = true) },
             tasks = f.tasks.filter { it.id.isNotBlank() }.map { task(it, now, legacy = false) },
             settings = f.settings,
         )
@@ -218,8 +224,15 @@ class BackupService(
         )
     }
 
-    private fun thought(t: ThoughtDto, ideaId: String, now: Instant) =
-        ThoughtEntity(t.id, ideaId, t.text, instant(t.createdAt, now), instant(t.updatedAt, now))
+    private fun thought(t: ThoughtDto, ideaId: String, now: Instant, withStatus: Boolean = false) = ThoughtEntity(
+        id = t.id,
+        ideaId = ideaId,
+        text = t.text,
+        createdAt = instant(t.createdAt, now),
+        updatedAt = instant(t.updatedAt, now),
+        status = if (withStatus) ThoughtStatus.entries.firstOrNull { it.name.equals(t.status, ignoreCase = true) } ?: ThoughtStatus.OPEN else ThoughtStatus.OPEN,
+        statusChangedAt = if (withStatus) t.statusChangedAt?.let { instant(it, now) } else null,
+    )
 
     private fun task(t: TaskDto, now: Instant, legacy: Boolean): TaskEntity {
         val due = t.dueDate?.let { runCatching { LocalDate.parse(it) }.getOrNull() }

@@ -57,6 +57,7 @@ import com.jakld.brainwave.ui.components.TagStyle
 import com.jakld.brainwave.ui.components.W700
 import com.jakld.brainwave.ui.components.pressable
 import com.jakld.brainwave.ui.components.widthCap
+import com.jakld.brainwave.ui.copyText
 import com.jakld.brainwave.ui.graphViewModel
 import com.jakld.brainwave.ui.isScrollingUp
 import com.jakld.brainwave.ui.navigation.PendingAction
@@ -80,6 +81,10 @@ class IdeasViewModel(private val graph: AppGraph) : ViewModel() {
     }
 
     fun setPinned(id: String, pinned: Boolean) = viewModelScope.launch { graph.ideas.setPinned(id, pinned) }
+
+    fun exportText(id: String, discardedHeading: String, then: (String) -> Unit) = viewModelScope.launch {
+        graph.ideas.exportText(id, discardedHeading)?.let(then)
+    }
     fun trash(id: String) = graph.appScope.launch { graph.ideas.trash(id) }
     fun restore(id: String) = graph.appScope.launch { graph.ideas.restore(id) }
 }
@@ -172,6 +177,10 @@ fun IdeasScreen(onOpen: (String) -> Unit, onSearch: () -> Unit, onTrash: () -> U
 private fun IdeaRow(idea: IdeaWithCount, onOpen: (String) -> Unit, onTrash: (String) -> Unit, vm: IdeasViewModel, modifier: Modifier) {
     val c = LocalPalette.current
     val haptics = LocalHaptics.current
+    val context = LocalContext.current
+    val snackbar = LocalSnackbar.current
+    val discardedHeading = stringResource(R.string.export_discarded_heading)
+    val copied = stringResource(R.string.copied)
     var menu by remember { mutableStateOf(false) }
     SwipeRow(modifier = modifier.widthCap(), end = SwipeAction(R.drawable.ic_delete, stringResource(R.string.action_delete), destructive = true) { onTrash(idea.id) }) {
         Box {
@@ -191,8 +200,10 @@ private fun IdeaRow(idea: IdeaWithCount, onOpen: (String) -> Unit, onTrash: (Str
                 Row(Modifier.padding(top = Spacing.sm), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                     if (idea.pinned) AppIcon(R.drawable.ic_pin, color = c.textMuted, size = 14.dp, contentDescription = stringResource(R.string.section_pinned))
                     T(Format.relative(LocalContext.current, idea.updatedAt), size = TypeScale.caption, color = c.textFaint, modifier = Modifier.weight(1f))
+                    val open = idea.openThoughtCount
                     PillTag(
-                        pluralStringResource(R.plurals.thought_count, idea.thoughtCount, idea.thoughtCount),
+                        pluralStringResource(R.plurals.thought_count, idea.thoughtCount, idea.thoughtCount) +
+                            if (open < idea.thoughtCount) " · " + pluralStringResource(R.plurals.thought_open_count, open, open) else "",
                         style = if (idea.thoughtCount > 0) TagStyle.Tonal else TagStyle.Outline,
                         icon = R.drawable.ic_chat,
                     )
@@ -204,6 +215,9 @@ private fun IdeaRow(idea: IdeaWithCount, onOpen: (String) -> Unit, onTrash: (Str
                 items = listOf(
                     if (idea.pinned) MenuItem(stringResource(R.string.action_unpin), R.drawable.ic_pin_off) { vm.setPinned(idea.id, false) }
                     else MenuItem(stringResource(R.string.action_pin), R.drawable.ic_pin) { vm.setPinned(idea.id, true) },
+                    MenuItem(stringResource(R.string.action_copy_text), R.drawable.ic_copy) {
+                        vm.exportText(idea.id, discardedHeading) { if (copyText(context, idea.title, it)) snackbar.show(copied) }
+                    },
                     MenuItem(stringResource(R.string.action_delete), R.drawable.ic_delete, destructive = true) { onTrash(idea.id) },
                 ),
             )

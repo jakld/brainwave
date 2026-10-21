@@ -100,8 +100,23 @@
     <string name="hint_thought">Add a thought…</string>
     <string name="thought_edit">Edit thought</string>
     <string name="thought_deleted">Thought deleted</string>
+    <string name="thought_mark_done">Mark as done</string>
+    <string name="thought_discard">Discard</string>
+    <string name="thought_reopen">Reopen</string>
+    <string name="thought_done">Thought done</string>
+    <string name="thought_discarded">Thought discarded</string>
+    <string name="thought_reopened">Thought reopened</string>
+    <string name="status_done">Done</string>
+    <string name="status_discarded">Discarded</string>
+    <string name="export_discarded_heading">Discarded</string>
+    <string name="action_copy_text">Copy as text</string>
+    <string name="copied">Copied to clipboard</string>
+    <plurals name="thought_open_count">
+        <item quantity="one">%d open</item>
+        <item quantity="other">%d open</item>
+    </plurals>
     <string name="convert_title">Convert to note?</string>
-    <string name="convert_message">The idea and its thoughts become one note. The idea moves to the trash.</string>
+    <string name="convert_message">The idea and its thoughts become one note: done thoughts are ticked, discarded ones go under \u201cDiscarded\u201d. The idea moves to the trash.</string>
     <plurals name="thought_count">
         <item quantity="one">%d thought</item>
         <item quantity="other">%d thoughts</item>

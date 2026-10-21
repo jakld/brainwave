@@ -7,9 +7,11 @@ import com.jakld.brainwave.data.db.NoteEntity
 import com.jakld.brainwave.data.db.TaskEntity
 import com.jakld.brainwave.data.db.ThoughtEntity
 import com.jakld.brainwave.domain.Clock
+import com.jakld.brainwave.domain.IdeaExport
 import com.jakld.brainwave.domain.Markdown
 import com.jakld.brainwave.domain.Recurrence
 import com.jakld.brainwave.domain.Recurrences
+import com.jakld.brainwave.domain.ThoughtStatus
 import com.jakld.brainwave.domain.likePattern
 import com.jakld.brainwave.domain.newId
 import java.time.Duration
@@ -107,14 +109,27 @@ class IdeasRepository(private val db: BrainwaveDatabase, private val clock: Cloc
 
     suspend fun restoreThought(t: ThoughtEntity) = dao.upsertThought(t)
 
-    /** Idea and thoughts as one Markdown note; the idea goes to the trash. Returns the note id. */
-    suspend fun convertToNote(ideaId: String, notes: NotesRepository): String? {
-        val idea = dao.get(ideaId) ?: return null
-        val thoughts = dao.thoughts(ideaId)
-        val body = buildString {
-            if (idea.description.isNotBlank()) append(idea.description).append("\n\n")
-            for (t in thoughts) append("- ").append(t.text.replace("\n", "\n  ")).append('\n')
+    /** Sets a thought's status; returns the previous one for undo. */
+    suspend fun setThoughtStatus(id: String, status: ThoughtStatus): ThoughtStatus? {
+        val t = dao.getThought(id) ?: return null
+        val now = clock.now()
+        db.withTransaction {
+            dao.setThoughtStatus(id, status, now)
+            dao.touch(t.ideaId, now)
         }
+        return t.status
+    }
+
+    /** The idea with its thoughts as Markdown, headed by its title (for copying, e.g. into an AI chat). */
+    suspend fun exportText(ideaId: String, discardedHeading: String): String? {
+        val idea = dao.get(ideaId) ?: return null
+        return IdeaExport.markdown(idea, dao.thoughts(ideaId), discardedHeading, withTitle = true)
+    }
+
+    /** Idea and thoughts as one Markdown note; the idea goes to the trash. Returns the note id. */
+    suspend fun convertToNote(ideaId: String, notes: NotesRepository, discardedHeading: String): String? {
+        val idea = dao.get(ideaId) ?: return null
+        val body = IdeaExport.markdown(idea, dao.thoughts(ideaId), discardedHeading, withTitle = false)
         val note = db.withTransaction {
             val n = notes.create(idea.title, body)
             dao.setDeleted(ideaId, clock.now())

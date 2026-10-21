@@ -22,8 +22,7 @@ import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberCoroutineScope
-import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.Alignment
@@ -43,7 +42,9 @@ data class SwipeAction(@DrawableRes val icon: Int, val label: String, val destru
 
 /**
  * Swipe a row away: [end] when swiping right-to-left (delete), [start] left-to-right (complete).
- * The row snaps back afterwards; the list update (and the undo snackbar) does the rest.
+ * The action runs once, when the swipe passes the threshold, and the row springs back; the list
+ * update (and the undo snackbar) does the rest. Firing from onDismiss instead ran a row's new
+ * action a second time after it recomposed (done → reopened).
  */
 @Composable
 fun SwipeRow(
@@ -54,21 +55,23 @@ fun SwipeRow(
     content: @Composable () -> Unit,
 ) {
     val c = LocalPalette.current
-    val state = rememberSwipeToDismissBoxState()
-    val scope = rememberCoroutineScope()
+    val startNow by rememberUpdatedState(start)
+    val endNow by rememberUpdatedState(end)
+    val state = rememberSwipeToDismissBoxState(
+        confirmValueChange = { value ->
+            when (value) {
+                SwipeToDismissBoxValue.StartToEnd -> startNow?.onSwipe?.invoke()
+                SwipeToDismissBoxValue.EndToStart -> endNow?.onSwipe?.invoke()
+                SwipeToDismissBoxValue.Settled -> Unit
+            }
+            value == SwipeToDismissBoxValue.Settled
+        },
+    )
     SwipeToDismissBox(
         state = state,
         modifier = modifier,
         enableDismissFromStartToEnd = start != null,
         enableDismissFromEndToStart = end != null,
-        onDismiss = { value ->
-            when (value) {
-                SwipeToDismissBoxValue.StartToEnd -> start?.onSwipe?.invoke()
-                SwipeToDismissBoxValue.EndToStart -> end?.onSwipe?.invoke()
-                SwipeToDismissBoxValue.Settled -> Unit
-            }
-            scope.launch { state.reset() }
-        },
         backgroundContent = {
             val action = when (state.dismissDirection) {
                 SwipeToDismissBoxValue.StartToEnd -> start

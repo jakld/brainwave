@@ -90,7 +90,7 @@ val W600 = FontWeight.SemiBold
 val W700 = FontWeight.Bold
 val W800 = FontWeight.ExtraBold
 
-/** The card shadow of easy-total (light theme only). */
+/** A soft card shadow (light theme only). */
 fun Modifier.cardShadow(shape: Shape, dark: Boolean): Modifier =
     if (dark) this else shadow(2.dp, shape, clip = false, ambientColor = Color.Black.copy(alpha = 0.08f), spotColor = Color.Black.copy(alpha = 0.16f))
 
@@ -134,7 +134,7 @@ fun AppIcon(@DrawableRes res: Int, modifier: Modifier = Modifier, color: Color =
 
 enum class ButtonVariant { Primary, Tonal, Danger, Ghost }
 
-/** easy-total's button: 12dp corners, ≥48dp tall, bold label, opacity feedback. */
+/** The app's button: 12dp corners, ≥48dp tall, bold label, opacity feedback. */
 @Composable
 fun AppButton(
     label: String,

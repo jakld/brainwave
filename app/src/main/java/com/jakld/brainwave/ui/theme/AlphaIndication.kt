@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import kotlinx.coroutines.launch
 
 /**
- * easy-total's press feedback: content fades to 75 % opacity while pressed, no ripple.
+ * Press feedback: content fades to 75 % opacity while pressed, no ripple.
  * Provided as LocalIndication, so every `clickable` without an explicit indication uses it.
  */
 object AlphaIndication : IndicationNodeFactory {

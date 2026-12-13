@@ -222,7 +222,7 @@ private fun NavHostController.selectTab(tab: Tab) {
     }
 }
 
-/** The app-wide snackbar, in the easy-total toast look; put into each screen's Scaffold so FABs move up. */
+/** The app-wide snackbar; put into each screen's Scaffold so FABs move up. */
 @Composable
 fun AppSnackbarHost() {
     val c = LocalPalette.current

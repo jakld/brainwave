@@ -20,7 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** Colour tokens. Monochrome, taken from easy-total; the destructive red is the only accent. */
+/** Colour tokens. Monochrome; the destructive red is the only accent. */
 @Immutable
 data class Palette(
     val dark: Boolean,
@@ -190,7 +190,7 @@ private fun Palette.toColorScheme(): ColorScheme {
 private fun style(size: androidx.compose.ui.unit.TextUnit, weight: FontWeight, lineHeight: androidx.compose.ui.unit.TextUnit, letterSpacing: androidx.compose.ui.unit.TextUnit = 0.sp) =
     TextStyle(fontSize = size, fontWeight = weight, lineHeight = lineHeight, letterSpacing = letterSpacing)
 
-/** The easy-total type scale (system font, heavy weights) mapped onto M3 roles. */
+/** The type scale (system font, heavy weights) mapped onto M3 roles. */
 val BrainwaveTypography = Typography(
     displayLarge = style(TypeScale.display, FontWeight.ExtraBold, 40.sp, (-0.5).sp),
     displayMedium = style(30.sp, FontWeight.ExtraBold, 36.sp, (-0.5).sp),

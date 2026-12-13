@@ -23,7 +23,7 @@ import kotlinx.coroutines.launch
 
 private val Context.dataStore by preferencesDataStore(name = "settings")
 
-/** Manual dependency graph (as in easy-total): built once per process in [BrainwaveApp]. */
+/** Manual dependency graph: built once per process in [BrainwaveApp]. */
 class AppGraph(
     private val context: Context,
     val db: BrainwaveDatabase = BrainwaveDatabase.create(context),

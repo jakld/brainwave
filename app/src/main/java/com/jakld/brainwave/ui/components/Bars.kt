@@ -22,7 +22,7 @@ import com.jakld.brainwave.R
 import com.jakld.brainwave.ui.theme.LocalPalette
 import com.jakld.brainwave.ui.theme.TypeScale
 
-/** Top bar in the easy-total style: bar colour, 18sp bold title on the left, hairline below once scrolled. */
+/** Top bar: bar colour, 18sp bold title on the left, hairline below once scrolled. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BwTopBar(

@@ -4,7 +4,9 @@
 #
 # Repository secrets for the signed release APK:
 #   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
-# Without them the release APK is built unsigned.
+# Without them the release APK is built unsigned. Pull requests from forks never see them.
+#
+# Third-party actions are pinned to a commit, since this workflow handles the signing key.
 name: Build
 
 on:
@@ -13,6 +15,10 @@ on:
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
+
+# Least privilege; only the release job may write.
+permissions:
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -36,7 +42,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: android-actions/setup-android@v4
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
       - uses: gradle/actions/setup-gradle@v6
       - run: ./gradlew :app:testDebugUnitTest :app:lintDebug
       - uses: actions/upload-artifact@v7
@@ -57,7 +63,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: android-actions/setup-android@v4
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
       - uses: gradle/actions/setup-gradle@v6
       - name: Set up release signing
         env:
@@ -104,7 +110,7 @@ jobs:
         with:
           path: dist
           merge-multiple: true
-      - uses: softprops/action-gh-release@v3
+      - uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           files: dist/*.apk
           generate_release_notes: true

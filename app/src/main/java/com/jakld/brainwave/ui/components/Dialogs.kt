@@ -72,7 +72,7 @@ fun ConfirmDialog(
 }
 
 /**
- * M3 bottom sheet in the easy-total look: 22dp top corners, background colour, 40×4 grabber.
+ * M3 bottom sheet: 22dp top corners, background colour, 40×4 grabber.
  * While [dirty], swiping it away, tapping outside, Back and the content's `requestDismiss`
  * ask before discarding the changes.
  */

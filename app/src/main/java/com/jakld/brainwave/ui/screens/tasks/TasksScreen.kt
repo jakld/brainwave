@@ -294,7 +294,7 @@ fun TaskRow(t: TaskEntity, today: LocalDate, onOpen: () -> Unit, onComplete: () 
                 .pressable(onClickLabel = stringResource(R.string.action_edit), onClick = onOpen),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // easy-total's status strip: red for overdue, strong for today.
+            // Status strip: red for overdue, strong for today.
             val strip = when (state) {
                 DueState.OVERDUE -> c.destructive
                 DueState.TODAY -> c.strong

@@ -1,58 +1,93 @@
 # Brainwave
 
-Notes, ideas and tasks in one native Android app: Kotlin, Jetpack Compose and Material 3,
-in the monochrome look of Easy Total. Brainwave replaces JustNotes (Expo/React Native).
+Notes, ideas and tasks in one Android app. No account, no ads, no tracking, and no internet permission.
+
+[**Download the latest APK**](https://github.com/jakld/brainwave/releases/latest) · Android 8.0 or newer · English and German
+
+<p>
+  <img src="docs/screenshots/notes.png" width="24%" alt="Notes list with a pinned note, text previews and checklist progress">
+  <img src="docs/screenshots/note.png" width="24%" alt="A note with headings, a checklist and formatted text">
+  <img src="docs/screenshots/idea.png" width="24%" alt="An idea with open, done and discarded thoughts">
+  <img src="docs/screenshots/tasks-dark.png" width="24%" alt="Tasks grouped by due date in the dark theme">
+</p>
 
 ## Features
 
-- **Notes**: full-screen editor with autosave, light Markdown (headings, lists, **bold**, _italic_)
-  and tappable `- [ ]` checklists, pinning, sorting, sharing, duplicating.
-- **Ideas**: an idea with a timeline of thoughts, added from a chat-style field; convert an idea into a note.
-- **Tasks**: grouped into overdue, today, tomorrow, upcoming and no date; optional due date and time,
-  daily/weekly/monthly repeat (the 31st stays the 31st), swipe to complete or delete, completed section.
-- **Reminders**: on the due day at the due time or a default, optionally the day before, optional
-  follow-ups every few hours; "Done" and "In 1 hour" right in the notification. Rescheduled after
-  reboots, time zone changes and when notifications are allowed later.
-- **Undo** for every delete and completion; deleted items stay in the **trash** for 30 days.
-- **Search** across notes, ideas (including thoughts) and tasks.
-- **Android integration**: share text from any app into Brainwave, launcher shortcuts, a home screen
-  widget for today's tasks.
-- **Backup**: export and import everything as JSON; imports JustNotes data.
-- German and English, switchable per app; light, dark or system theme.
+- **Notes**: a full-screen editor that saves as you type, with headings, lists, bold and italic in light
+  Markdown, and checklists you can tick off.
+- **Ideas**: collect thoughts on an idea over time. Mark them as done or discarded, turn the idea into a note,
+  or copy it all as Markdown.
+- **Tasks**: grouped by overdue, today, tomorrow and later, with optional due time and daily, weekly or
+  monthly repeat.
+- **Reminders**: on the due day, optionally the day before and again every few hours. Complete or snooze a task
+  right from the notification.
+- **Search** across everything, including thoughts and task details.
+- **Undo** for deleting and completing. Deleted notes, ideas and tasks stay in the trash for 30 days.
+- **Widget** with today's and overdue tasks, **launcher shortcuts**, and a **share target** for text from other apps.
+- **Backup** to a JSON file, and back.
+- Light and dark theme.
 
-## Moving over from JustNotes
+## Install
 
-1. In JustNotes, open Settings and tap **Export data**, then share the text to Brainwave
-   (or copy it and use Settings → **Paste JustNotes data** in Brainwave).
-2. Brainwave shows what it found and merges it in. Recurring tasks, completed tasks and ideas with
-   their thoughts come along; reminders are planned again by Brainwave.
+Download `Brainwave-<version>-release.apk` from the [latest release](https://github.com/jakld/brainwave/releases/latest)
+and open it on your phone. Android asks once for permission to install apps from your browser. Later versions
+install over the old one and keep your data.
+
+The `-debug.apk` is a development build that installs as a separate app. You don't need it.
+
+To check that an APK is genuine, compare its signing certificate with `apksigner verify --print-certs`:
+
+```
+SHA-256: 39a0d886dacf46f62bf11921a3c624592dff8c70544be252c45858d92bd31ded
+```
+
+## Privacy
+
+Brainwave stores everything in a local database and doesn't request the internet permission, so it can't send
+your data anywhere itself. Data leaves the app in two ways:
+
+- **Android's own backup.** If backup is turned on in your system settings, Android includes Brainwave's
+  database and settings in your device backup, usually in your Google account.
+- **What you share or export.** Backup files are plain, unencrypted JSON.
 
 ## Build
 
-Requires JDK 17+ and the Android SDK (compileSdk 37).
+You need JDK 17 or newer (CI uses 21) and the Android SDK with platform 37.
 
 ```bash
-./gradlew :app:assembleDebug          # app/build/outputs/apk/debug, installs as com.jakld.brainwave.dev
-./gradlew :app:testDebugUnitTest      # unit and Robolectric tests
-./gradlew :app:assembleRelease        # signed when keystore.properties exists
+./gradlew :app:assembleDebug                        # app/build/outputs/apk/debug
+./gradlew :app:testDebugUnitTest :app:lintDebug     # what CI runs
 ```
 
-Release signing reads `keystore.properties` (gitignored): `storeFile`, `storePassword`, `keyAlias`, `keyPassword`.
-CI builds and publishes a release for every `v*` tag (see `.github/workflows/build.yml`).
+The debug build installs as `com.jakld.brainwave.dev`, next to the release version.
 
-## Structure
+For a signed release build, create `keystore.properties` in the project root (it is gitignored) with
+`storeFile`, `storePassword`, `keyAlias` and `keyPassword`, then run `./gradlew :app:assembleRelease`.
+Without that file the release APK is unsigned.
 
-```
-app/src/main/java/com/jakld/brainwave/
-  AppGraph.kt            manual dependency graph (as in Easy Total)
-  data/db                Room entities, DAOs, database
-  data/repo              notes, ideas, tasks, trash repositories
-  data/settings          DataStore settings
-  data/backup            JSON backup and JustNotes import
-  domain                 recurrence, reminder planning, task grouping, Markdown
-  reminders              AlarmManager scheduling, notifications, receivers
-  widget                 Glance home screen widget
-  share                  share target
-  ui/theme, ui/components  design system
-  ui/screens             notes, ideas, tasks, search, trash, settings
-```
+## Code
+
+Kotlin, Jetpack Compose with Material 3, Room, DataStore, WorkManager and Glance. Dependencies are wired by hand
+in `AppGraph.kt`.
+
+| Package | Contents |
+|---|---|
+| `data` | Room database, repositories, settings, JSON backup |
+| `domain` | Recurrence, reminder planning, task grouping, Markdown; plain Kotlin |
+| `reminders` | Alarms, notifications and their actions |
+| `ui` | Theme, components, navigation and screens |
+| `widget`, `share` | Home screen widget and share target |
+
+## Contributing
+
+Bug reports and ideas are welcome as [issues](https://github.com/jakld/brainwave/issues). For anything larger than
+a small fix, please open an issue before you start on a pull request. Two things to know:
+
+- Every text exists in English (`values/strings.xml`) and German (`values-de/strings.xml`); a test checks that
+  none is missing.
+- A change to the database needs a new schema version and a migration, so that existing notes survive the update.
+
+## License
+
+[MIT](LICENSE). The icons come from Google's [Material Symbols](https://github.com/google/material-design-icons),
+licensed under the [Apache License 2.0](licenses/Apache-2.0.txt) and converted to Android vector drawables.

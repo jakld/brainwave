@@ -46,7 +46,7 @@ import kotlinx.coroutines.launch
 
 /**
  * Share target: text from other apps becomes a note, an idea or a task.
- * A shared JustNotes export (the old app's "Export data") is offered for import instead.
+ * A shared Brainwave backup or JustNotes export (the old app's "Export data") is offered for import instead.
  */
 class ShareActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -110,7 +110,7 @@ class ShareActivity : AppCompatActivity() {
         var importing by remember { mutableStateOf(false) }
         BwBottomSheet(onDismiss = onDone) {
             if (importable != null) {
-                T(stringResource(R.string.import_title_justnotes), size = TypeScale.subtitle, weight = W800)
+                T(stringResource(if (importable.source == ImportData.Source.JUSTNOTES) R.string.import_title_justnotes else R.string.import_title), size = TypeScale.subtitle, weight = W800)
                 T(
                     stringResource(R.string.import_summary, importable.notes.size, importable.ideas.size, importable.thoughts.size, importable.tasks.size),
                     Modifier.padding(vertical = Spacing.md),

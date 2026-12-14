@@ -228,7 +228,7 @@
     <string name="import_replace_hint">Löscht vorher alles</string>
     <string name="import_replace_warning">Alle aktuellen Notizen, Ideen und Aufgaben werden gelöscht.</string>
     <string name="import_done">Import abgeschlossen</string>
-    <string name="settings_footer">Brainwave %1$s · Deine Notizen bleiben auf diesem Gerät.</string>
+    <string name="settings_footer">Brainwave %1$s · Kein Konto, kein Internetzugriff.</string>
 
     <!-- Share, widget, shortcuts -->
     <string name="share_title">In Brainwave speichern</string>

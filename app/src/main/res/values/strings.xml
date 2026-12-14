@@ -232,7 +232,7 @@
     <string name="import_replace_hint">Deletes everything first</string>
     <string name="import_replace_warning">All current notes, ideas and tasks will be deleted.</string>
     <string name="import_done">Import complete</string>
-    <string name="settings_footer">Brainwave %1$s · Your notes stay on this device.</string>
+    <string name="settings_footer">Brainwave %1$s · No account, no internet access.</string>
 
     <!-- Share, widget, shortcuts -->
     <string name="share_title">Save to Brainwave</string>
